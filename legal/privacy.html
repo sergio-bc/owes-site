@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy - Owes</title>
+  <meta name="description" content="What personal data Owes collects, why, where it goes and how long it is kept.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="Owes home">
+        <img src="../assets/favicon.svg" alt="" width="26" height="26">
+        Owes
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html#how-it-works">How it works</a>
+        <a href="../pricing.html">Pricing</a>
+        <a href="../security.html">Security</a>
+        <a href="../index.html#faq">FAQ</a>
+        <a class="button button-small" href="https://github.com/sergio-bc/owes-site/issues">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <article class="prose">
+<h1 id="privacy-policy---owes">Privacy Policy - Owes</h1>
+<p>Version: draft 0.1 (2026-12-23) Operator (&quot;we&quot;, &quot;us&quot;): [LEGAL NAME - NEEDS USER], [ADDRESS - NEEDS USER] Contact: [SUPPORT EMAIL - NEEDS USER]</p>
+<blockquote><p>This is a working draft written for the project, not legal advice. It must be reviewed by a qualified lawyer in [JURISDICTION - NEEDS USER] before launch. &quot;Owes&quot; is a working product name.</p></blockquote>
+<p>This policy explains what personal data the Owes service collects, why, where it goes and how long it is kept. It covers the web application and the emails the application sends through a firm&#39;s own mailbox.</p>
+<h2 id="1-who-is-responsible-for-what">1. Who is responsible for what</h2>
+<p>The Service is sold to bookkeeping and accounting firms.</p>
+<ul><li><strong>For the firm&#39;s account and billing data</strong>, we are the data controller.</li><li><strong>For the documents and messages the firm exchanges with its clients</strong>, the firm is the controller and we are the processor: the firm decides what to ask for, from whom, and how long to keep it. The firm&#39;s clients should contact the firm first about that data. Firms can sign our DPA template (<code>docs/legal/DPA-TEMPLATE.md</code>).</li></ul>
+<h2 id="2-what-we-collect">2. What we collect</h2>
+<table><thead><tr><th>Category</th><th>Examples</th><th>Why</th></tr></thead><tbody><tr><td>Account data</td><td>Owner email address, firm name, plan, trial dates, magic-link records (the link token is stored hashed), session records</td><td>Sign-in, account management, security</td></tr><tr><td>Mailbox connection</td><td>IMAP/SMTP host, port, user name, app or mailbox password (encrypted with AES-256-GCM)</td><td>Send requests and read replies on the firm&#39;s behalf</td></tr><tr><td>Client records</td><td>Client and contact names, email addresses, templates, requests</td><td>The core workflow</td></tr><tr><td>Message content</td><td>Request emails we send, replies we receive, parsed bodies, raw <code>.eml</code> files, Message-IDs, attachment files</td><td>File and match documents, chase outstanding items</td></tr><tr><td>Audit and operations</td><td>Audit rows (actor, action, entity, summary), job records, rate-limit counters (which include IP addresses), redacted error logs</td><td>Security, abuse prevention, debugging, legal accountability</td></tr><tr><td>Billing and support</td><td>Invoices issued by hand, correspondence with you</td><td>Invoicing, support</td></tr></tbody></table>
+<p>We do not buy personal data from data brokers and the Service has no advertising trackers in v1.</p>
+<h2 id="3-cookies-and-local-storage">3. Cookies and local storage</h2>
+<p>The app uses only what it needs to work:</p>
+<ul><li>a <strong>session cookie</strong> (HttpOnly, Secure, SameSite=Lax) that keeps you signed in;</li><li>a <strong>CSRF token/cookie</strong> that protects forms against cross-site request forgery.</li></ul>
+<p>There are no advertising or third-party tracking cookies in v1. Blocking the session cookie prevents sign-in. There is no analytics product in v1; if one is added, this policy and a consent mechanism will be updated first.</p>
+<h2 id="4-why-we-process-data-legal-bases-where-the-gdpr-applies">4. Why we process data (legal bases, where the GDPR applies)</h2>
+<ul><li><strong>To provide the Service</strong> you asked for (contract): sign-in, sending and receiving mail, filing attachments, matching, reminders, export, support.</li><li><strong>To keep the Service secure and prevent abuse</strong> (legitimate interests): authentication, rate limits, tenant isolation, audit logs, incident response.</li><li><strong>To meet legal obligations</strong> (legal obligation): invoices and tax records, responding to lawful requests, keeping the audit log for 12 months.</li><li><strong>With your consent</strong>, where a feature needs it (none in v1).</li></ul>
+<p>We do not use your data for advertising, and the Service has no AI features that would send your content to AI providers for processing or training.</p>
+<h2 id="5-who-receives-data">5. Who receives data</h2>
+<ul><li><strong>Our infrastructure providers</strong> (subprocessors): Netlify for hosting and scheduled functions, Neon for the Postgres database, Backblaze for file storage, GitHub for code hosting, CI and the landing site, and Google for the dedicated mailbox that sends sign-in mail. Polar would be added only if card billing starts (it has not). The current list, with purposes, is in <code>docs/SUBPROCESSORS.md</code>.</li><li><strong>The firm&#39;s own email provider</strong>: requests and replies travel through the mailbox the firm connected, under the firm&#39;s agreement with that provider.</li><li><strong>Recipients of the mail</strong>: your clients receive the request and reminder emails you send.</li><li><strong>Authorities</strong>: when the law requires it, or to defend legal claims. We do not sell personal data.</li></ul>
+<h2 id="6-where-data-is-processed">6. Where data is processed</h2>
+<p>Pilot deployments default to the United States. Our providers may process data in the United States and other countries where they operate. Where the law requires it, international transfers rely on standard contractual clauses or an equivalent safeguard. The exact deployment region is recorded for each deployment in the deployment documentation.</p>
+<h2 id="7-how-long-we-keep-data">7. How long we keep data</h2>
+<table><thead><tr><th>Data</th><th>Default retention</th></tr></thead><tbody><tr><td>Attachments, raw <code>.eml</code> messages and parsed message bodies</td><td>Deleted 90 days after the period closes; the firm can choose 30, 90 or 365 days</td></tr><tr><td>Audit rows</td><td>12 months (no file content or message bodies)</td></tr><tr><td>Backups</td><td>14 days of nightly backups</td></tr><tr><td>Account and billing records</td><td>While the account exists, then up to 30 days for deletion, plus whatever tax law requires for invoices</td></tr><tr><td>Rate-limit counters and job records</td><td>Only as long as needed for the function (short-lived)</td></tr></tbody></table>
+<p>A delete request hides the data immediately. Client and period data is hard deleted within 7 days; a whole account within 30 days, because of backup rotation. Backups are never used to resurrect deleted data on request.</p>
+<h2 id="8-how-we-protect-data">8. How we protect data</h2>
+<p>TLS in transit, provider encryption at rest, AES-256-GCM for mailbox passwords, tenant isolation by firm id, private file storage with expiring signed download links, redacted logs, least-privilege access and audit logging. Attachments are not virus-scanned in v1; the full posture, including what we do not claim (SOC 2, ISO 27001, HIPAA, EU data residency), is in <code>docs/SECURITY.md</code>. Which of these controls exist today is listed in <code>docs/SECURITY-QUESTIONNAIRE.md</code>.</p>
+<h2 id="9-your-rights">9. Your rights</h2>
+<p>Depending on where you live, you may have the right to access, correct, delete, restrict or export your personal data, to object to processing, and to lodge a complaint with a supervisory authority. The firm owner can exercise these from the app (export, delete) once those features are available, or at any time by writing to [SUPPORT EMAIL - NEEDS USER].</p>
+<p>If you are a client of a firm that uses Owes, contact that firm first: it decides what is kept. We will help the firm answer your request.</p>
+<h2 id="10-children">10. Children</h2>
+<p>The Service is for businesses and is not directed at children. We do not knowingly collect data from anyone under 18.</p>
+<h2 id="11-security-incidents">11. Security incidents</h2>
+<p>If a breach is confirmed, we triage it within 24 hours, fix it, write a postmortem, and email affected firms within 72 hours with what happened, what data was involved, what we are doing and what they should do.</p>
+<h2 id="12-changes-to-this-policy">12. Changes to this policy</h2>
+<p>We may update this policy. Material changes are announced to the firm owner&#39;s email address before they take effect. The version and date are at the top.</p>
+<h2 id="13-contact-and-complaints">13. Contact and complaints</h2>
+<p>[LEGAL NAME - NEEDS USER] [ADDRESS - NEEDS USER] [SUPPORT EMAIL - NEEDS USER]</p>
+<p>You can also complain to the data protection authority in your country or in [JURISDICTION - NEEDS USER].</p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html" aria-label="Owes home">
+            <img src="../assets/favicon.svg" alt="" width="26" height="26">
+            Owes
+          </a>
+          <p>Email-native document chasing for bookkeeping firms. Your clients reply to your email; Owes files it and chases the rest.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="../index.html#how-it-works">How it works</a></li>
+            <li><a href="../pricing.html">Pricing</a></li>
+            <li><a href="../security.html">Security</a></li>
+            <li><a href="../index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="https://github.com/sergio-bc/owes-site/issues">GitHub Issues</a></li>
+            <li><a href="https://github.com/sergio-bc/owes-site/issues">Feature requests</a></li>
+            <li><a href="../security.html#reporting-a-vulnerability">Report a vulnerability</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="../legal/terms.html">Terms of Service</a></li>
+            <li><a href="../legal/privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Owes is a working product name. Prices in US dollars.</p>
+        <p>No SOC 2, ISO 27001, HIPAA or EU data residency claim.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
